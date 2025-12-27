@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 44 44 44;
+    --card: 255 255 255;
+    --card-foreground: 44 44 44;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', Inter, system-ui, sans-serif;
+    background-color: #FFFFFF; /* 纯白背景 */
+    color: #2C2C2C; /* 墨黑文本 */
+  }
+
+  /* 思源宋体 - 标题字体 */
+  .font-serif-title {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+  }
+
+  /* 思源黑体 - 正文字体 */
+  .font-sans-body {
+    font-family: 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  /* 古籍引用字体（使用思源宋体作为替代，实际项目中可集成站酷庆科黄油体） */
+  .font-ancient {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* 传统色彩工具类 */
+@layer utilities {
+  .text-vermillion {
+    color: #D32F2F; /* 朱砂红 */
+  }
+  .bg-vermillion {
+    background-color: #D32F2F;
+  }
+  .text-bamboo {
+    color: #4CAF50; /* 竹青绿 */
+  }
+  .bg-bamboo {
+    background-color: #4CAF50;
+  }
+  .text-light-gray {
+    color: #757575; /* 淡墨灰 */
+  }
+  .text-gold {
+    color: #6366F1; /* 优雅蓝紫色 */
+  }
+  .bg-gold {
+    background-color: #6366F1;
+  }
+}
+
+/* 竖排文本样式 */
+@layer components {
+  .vertical-text-container {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    height: 600px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 20px;
+    background: #F8F4E9;
+    border: 1px solid #8B4510;
+    border-radius: 8px;
+    direction: rtl; /* 从右到左滚动 */
+  }
+
+  .vertical-text {
+    line-height: 1.8;
+    letter-spacing: 0.1em;
+    text-align: right;
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', serif;
+    font-size: 18px;
+    color: #2C2C2C;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .vertical-text-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .vertical-text-container::-webkit-scrollbar-track {
+    background: #F5F5F5;
+    border-radius: 4px;
+  }
+
+  .vertical-text-container::-webkit-scrollbar-thumb {
+    background: #757575;
+    border-radius: 4px;
+  }
+
+  .vertical-text-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  /* 触摸目标优化 */
+  @media (max-width: 768px) {
+    /* 移动端所有可点击元素最小44px */
+    button,
+    a,
+    input[type="button"],
+    input[type="submit"],
+    select {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    
+    /* 按钮间距至少8px */
+    button + button,
+    .gap-touch {
+      gap: 8px;
+    }
+  }
+
+  /* 最小触摸目标工具类 */
+  .min-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .touch-gap {
+    gap: 8px;
+  }
+
+  /* 加载动画优化 */
+  @keyframes ink-spread {
+    0% { 
+      transform: scale(0.8); 
+      opacity: 0.8; 
+    }
+    50% { 
+      transform: scale(1.05); 
+      opacity: 0.9; 
+    }
+    100% { 
+      transform: scale(1); 
+      opacity: 1; 
+    }
+  }
+
+  .animate-ink-spread {
+    animation: ink-spread 0.3s ease-out;
+  }
+
+  /* 图片懒加载样式 */
+  img[loading="lazy"] {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  img[loading="lazy"].loaded {
+    opacity: 1;
+  }
+
+  /* 防止滚动穿透 */
+  .no-scroll-bounce {
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: auto;
+  }
+
+  .no-scroll-bounce * {
+    overscroll-behavior: none;
+  }
+
+  /* 移动端滚动优化 */
+  @media (pointer: coarse) {
+    body {
+      overscroll-behavior: none;
+    }
+
+    body > * {
+      overscroll-behavior: none;
+    }
+  }
+
+  /* 修复浏览器自动完成样式（防止黄色背景） */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px #ffffff inset !important;
+    box-shadow: 0 0 0 30px #ffffff inset !important;
+    -webkit-text-fill-color: #2C2C2C !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  /* Firefox自动完成样式 */
+  input:-moz-autofill,
+  input:-moz-autofill:hover,
+  input:-moz-autofill:focus {
+    -moz-box-shadow: 0 0 0 30px #ffffff inset !important;
+    box-shadow: 0 0 0 30px #ffffff inset !important;
+    -moz-text-fill-color: #2C2C2C !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  /* 所有输入框默认白色背景 */
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="url"] {
+    background-color: #ffffff !important;
+  }
+}
+
